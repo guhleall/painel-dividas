@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saída das Dívidas</title>
+<meta name="theme-color" content="#1e1b4b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --roxo:#1e1b4b;--roxo2:#3730a3;--lilas:#eef2ff;--verde:#10b981;--verde-esc:#047857;--verde-cl:#d1fae5;
+  --vermelho:#ef4444;--vermelho-cl:#fee2e2;--amarelo:#f59e0b;--tinta:#0f172a;--cinza:#64748b;--cinza-cl:#94a3b8;
+  --linha:#e2e8f0;--bg:#f1f5f9;--card:#fff;--r:22px
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tinta);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
+input,select{width:100%;font:inherit;padding:13px 14px;border:1.5px solid var(--linha);border-radius:14px;background:#fff;color:var(--tinta);outline:none}
+input:focus,select:focus{border-color:var(--roxo2)}
+label{display:block;font-size:12px;font-weight:600;color:var(--cinza);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.03em}
+
+/* topo */
+.topo{background:linear-gradient(160deg,#1e1b4b 0%,#312e81 60%,#4338ca 100%);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 90px;border-radius:0 0 30px 30px}
+.topo .ola{font-size:14px;opacity:.75}
+.topo .linha{display:flex;align-items:center;justify-content:space-between}
+.topo h1{margin:2px 0 0;font-size:22px;font-weight:700}
+.mes{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:99px;padding:4px}
+.mes button{width:30px;height:30px;border-radius:99px;color:#fff;font-size:18px}
+.mes span{font-size:13px;font-weight:600;min-width:74px;text-align:center;text-transform:capitalize}
+main{max-width:560px;margin:-70px auto 0;padding:0 16px 120px}
+
+/* cartões */
+.card{background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)}
+.card h2{margin:0;font-size:16px;font-weight:700}
+.card .sub{margin:2px 0 12px;color:var(--cinza);font-size:13px}
+.cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cab a,.link{color:var(--roxo2);font-size:13px;font-weight:600;cursor:pointer}
+.saldo{background:var(--card)}
+.saldo small{color:var(--cinza);font-size:13px}
+.saldo .valor{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:2px 0 14px}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{border-radius:16px;padding:11px 12px;display:flex;gap:10px;align-items:center}
+.mini .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;flex:none}
+.mini small{display:block;font-size:11px;color:var(--cinza)}
+.mini b{font-size:15px}
+.mini.rec{background:#ecfdf5}.mini.rec .ic{background:var(--verde);color:#fff}
+.mini.des{background:#fef2f2}.mini.des .ic{background:var(--vermelho);color:#fff}
+
+.sobra{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#10b981,#047857);color:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.sobra.neg{background:linear-gradient(135deg,#f87171,#b91c1c)}
+.sobra .ic{font-size:28px}
+.sobra small{opacity:.85;font-size:12px;display:block}
+.sobra b{font-size:22px}
+
+/* rosca */
+.rosca{display:flex;gap:16px;align-items:center}
+.rosca svg{flex:none}
+.leg{flex:1;min-width:0}
+.leg div{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 0}
+.leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.leg span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* listas */
+.lanc{display:flex;align-items:center;gap:12px;padding:11px 0}
+.lanc+.lanc{border-top:1px solid var(--linha)}
+.lanc .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;background:var(--lilas);flex:none}
+.lanc .info{flex:1;min-width:0}
+.lanc .info b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lanc .info small{color:var(--cinza);font-size:12px}
+.lanc .v{font-weight:700;font-size:14px;white-space:nowrap}
+.lanc .v.mais{color:var(--verde-esc)}
+.dia{font-size:12px;font-weight:700;color:var(--cinza-cl);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 2px}
+.vazio{color:var(--cinza);font-size:14px;text-align:center;padding:18px 6px}
+.vazio .e{font-size:34px;display:block;margin-bottom:4px}
+
+/* dívidas */
+.div{padding:14px;border:1.5px solid var(--linha);border-radius:18px;margin-top:10px}
+.div.alvo{border-color:var(--roxo2);background:var(--lilas)}
+.div .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.div b{font-size:15px}
+.div .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#e0e7ff;color:var(--roxo2);margin-top:3px}
+.div .num{text-align:right;font-weight:800}
+.div .num small{display:block;font-weight:500;color:var(--cinza);font-size:11px}
+.barra{height:8px;background:var(--linha);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#34d399);border-radius:99px}
+.acoes{display:flex;gap:8px;margin-top:8px}
+.chip{background:#fff;border:1.5px solid var(--linha);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600}
+.chip.pri{background:var(--roxo2);border-color:var(--roxo2);color:#fff}
+.quitada{opacity:.6}
+.quitada b{text-decoration:line-through}
+
+/* jornada */
+.passo{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--linha)}
+.passo:first-of-type{border-top:0}
+.passo .n{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--lilas);color:var(--roxo2);flex:none}
+.passo.feito .n{background:var(--verde);color:#fff}
+.passo b{display:block}
+.passo p{margin:4px 0 8px;color:var(--cinza);font-size:13.5px}
+.missao{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:5px 0;cursor:pointer}
+.missao .cx{width:22px;height:22px;border-radius:7px;border:2px solid var(--cinza-cl);flex:none;display:grid;place-items:center;font-size:13px;color:#fff;margin-top:1px}
+.missao.ok .cx{background:var(--verde);border-color:var(--verde)}
+.missao.ok span{color:var(--cinza);text-decoration:line-through}
+.xp{display:flex;align-items:center;gap:12px}
+.xp .medalha{font-size:34px}
+.xp b{font-size:18px}
+
+/* botões */
+.btn{display:block;width:100%;background:var(--roxo2);color:#fff;font-weight:700;border-radius:16px;padding:15px;margin-top:16px;font-size:15px}
+.btn.sec{background:var(--lilas);color:var(--roxo2)}
+.btn.verde{background:var(--verde)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:5px;border-radius:16px}
+.seg button{padding:10px 4px;border-radius:12px;font-size:13px;font-weight:600;color:var(--cinza)}
+.seg button.ativo{background:#fff;color:var(--tinta);box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cats button{border:1.5px solid var(--linha);border-radius:14px;padding:9px 2px;font-size:11px;color:var(--cinza);display:flex;flex-direction:column;align-items:center;gap:2px}
+.cats button span{font-size:20px}
+.cats button.ativo{border-color:var(--roxo2);background:var(--lilas);color:var(--roxo2);font-weight:700}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aviso{font-size:13.5px;padding:12px 14px;border-radius:14px;margin-top:12px}
+.aviso.bom{background:#ecfdf5;color:var(--verde-esc)}
+.aviso.ruim{background:#fef2f2;color:#b91c1c}
+.msg{background:var(--bg);border-radius:16px;padding:14px;margin-top:10px;font-size:13.5px;cursor:pointer}
+.msg b{display:block;margin-bottom:4px;font-size:13.5px}
+.msg small{color:var(--roxo2);font-weight:600}
+.zap{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;text-decoration:none;border-radius:var(--r);padding:16px 18px;font-weight:700}
+.zap span{font-size:28px}
+.zap small{display:block;font-weight:400;opacity:.9;font-size:12.5px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.atalho{background:#fff;border-radius:20px;padding:16px;text-align:left;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)}
+.atalho span{font-size:26px;display:block;margin-bottom:6px}
+.atalho b{display:block;font-size:14px}
+.atalho small{color:var(--cinza);font-size:12px}
+footer{font-size:11.5px;color:var(--cinza);text-align:center;padding:10px 8px}
+
+/* navegação */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--linha);display:flex;align-items:center;justify-content:space-around;padding:6px 6px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--cinza-cl);padding:4px 0}
+nav button span{font-size:21px;filter:grayscale(1);opacity:.7}
+nav button.ativo{color:var(--roxo2)}
+nav button.ativo span{filter:none;opacity:1}
+nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:30px;margin-top:-26px;box-shadow:0 8px 20px rgba(79,70,229,.4);display:grid;place-items:center}
+.tela{display:none}.tela.ativa{display:block;animation:in .2s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* folha (bottom sheet) */
+.fundo{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:8;display:none}
+.folha{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));z-index:9;max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .25s ease,visibility .25s;max-width:560px;margin:0 auto;visibility:hidden}
+.folha.aberta{transform:none;visibility:visible}
+.folha .pega{width:40px;height:5px;border-radius:99px;background:var(--linha);margin:0 auto 12px}
+.folha h3{margin:0 0 12px;font-size:18px}
+.grande{font-size:28px!important;font-weight:800;text-align:center;padding:14px!important}
+
+/* login */
+#login{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#1e1b4b,#4338ca);z-index:20;color:#fff;padding:calc(50px + env(safe-area-inset-top)) 24px 30px;overflow:auto}
+#login .box{max-width:400px;margin:0 auto}
+#login label{color:#c7d2fe}
+#login input{border:0}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--tinta);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="box">
+    <div style="font-size:48px">📈</div>
+    <h1 style="margin:10px 0 4px;font-size:26px">Saída das Dívidas</h1>
+    <p style="margin:0 0 26px;color:#c7d2fe">Entre com o usuário e a senha que você recebeu no WhatsApp depois da compra.</p>
+    <label>Usuário</label>
+    <input id="l-user" autocapitalize="characters" autocomplete="username" placeholder="Ex.: MARIA-4821">
+    <label>Senha</label>
+    <input id="l-senha" type="password" inputmode="numeric" autocomplete="current-password" placeholder="6 números">
+    <button class="btn" style="background:#fff;color:var(--roxo2)" onclick="entrar()">Entrar</button>
+    <p id="l-erro" style="color:#fecaca;min-height:22px;margin:12px 0 0"></p>
+    <p style="font-size:13px;color:#c7d2fe;margin-top:30px">Não recebeu ou esqueceu? <a style="color:#fff;font-weight:600" href="https://wa.me/5518996709926?text=Oi!%20Preciso%20do%20meu%20acesso%20ao%20app%20Sa%C3%ADda%20das%20D%C3%ADvidas." target="_blank" rel="noopener">Fale com a assistente</a>.</p>
+  </div>
+</div>
+
+<div class="topo">
+  <div class="linha">
+    <div><div class="ola" id="ola">Olá!</div><h1 id="titulo">Seu controle</h1></div>
+    <div class="mes"><button onclick="mudaMes(-1)">‹</button><span id="mesTxt"></span><button onclick="mudaMes(1)">›</button></div>
+  </div>
+</div>
+
+<main>
+  <!-- INÍCIO -->
+  <section class="tela ativa" id="t-inicio">
+    <div class="card saldo">
+      <small>Saldo do mês</small>
+      <div class="valor" id="saldo">R$ 0,00</div>
+      <div class="trio">
+        <div class="mini rec"><div class="ic">↑</div><div><small>Receitas</small><b id="rec">R$ 0</b></div></div>
+        <div class="mini des"><div class="ic">↓</div><div><small>Despesas</small><b id="des">R$ 0</b></div></div>
+      </div>
+    </div>
+    <div class="sobra" id="sobraBox"><div class="ic">🎯</div><div><small id="sobraTxt">Sobra para pagar dívidas este mês</small><b id="sobra">R$ 0,00</b></div></div>
+
+    <div class="card">
+      <div class="cab"><h2>Dívidas</h2><a onclick="ir('dividas')">Ver todas</a></div>
+      <div id="resDiv"></div>
+    </div>
+
+    <div class="card">
+      <div class="cab"><h2>Para onde foi o dinheiro</h2></div>
+      <div id="rosca"></div>
+    </div>
+
+    <div class="card">
+      <div class="cab"><h2>Últimos lançamentos</h2><a onclick="ir('extrato')">Extrato</a></div>
+      <div id="ultimos"></div>
+    </div>
+  </section>
+
+  <!-- EXTRATO -->
+  <section class="tela" id="t-extrato">
+    <div class="card">
+      <div class="cab"><h2>Extrato do mês</h2></div>
+      <div class="seg" id="filtro"><button data-f="todos" class="ativo">Tudo</button><button data-f="receita">Receitas</button><button data-f="despesa">Despesas</button></div>
+      <div id="extrato"></div>
+    </div>
+  </section>
+
+  <!-- DÍVIDAS -->
+  <section class="tela" id="t-dividas">
+    <div class="card">
+      <div class="cab"><h2>Minhas dívidas</h2><a onclick="abrirDivida()">+ Nova</a></div>
+      <p class="sub">Na ordem de ataque do Método Escada: casa funcionando → garantia/pensão → juros altos → as outras, da menor para a maior.</p>
+      <div id="dividas"></div>
+    </div>
+  </section>
+
+  <!-- JORNADA -->
+  <section class="tela" id="t-jornada">
+    <div class="card">
+      <div class="xp"><div class="medalha" id="medalha">🥉</div><div><small style="color:var(--cinza)">Sua jornada</small><br><b id="nivel">Nível 1</b></div></div>
+      <div class="barra"><i id="xpBarra" style="width:0"></i></div>
+      <small id="xpTxt" style="color:var(--cinza)"></small>
+    </div>
+    <div class="card" id="passos"></div>
+  </section>
+
+  <!-- MAIS -->
+  <section class="tela" id="t-mais">
+    <a class="zap" id="zap" target="_blank" rel="noopener" style="margin-bottom:14px"><span>💬</span><div>Assistente 24h no WhatsApp<small>Assistente virtual com IA: tire dúvidas, monte sua mensagem de negociação, cheque se é golpe</small></div></a>
+    <div class="grade" style="margin-bottom:14px">
+      <button class="atalho" onclick="ir('acordo')"><span>🤝</span><b>Calculadora de acordo</b><small>A parcela cabe?</small></button>
+      <button class="atalho" onclick="ir('msgs')"><span>✉️</span><b>Mensagens prontas</b><small>Copie e envie</small></button>
+      <button class="atalho" onclick="ir('golpe')"><span>🚨</span><b>Anti-golpe</b><small>Sinais de alerta</small></button>
+      <button class="atalho" onclick="ir('dados')"><span>💾</span><b>Meus dados</b><small>Backup e sair</small></button>
+    </div>
+    <footer>Ferramenta educativa de organização financeira. Não é consultoria financeira ou jurídica e não garante resultado. Os canais citados (Registrato, Serasa, consumidor.gov.br, Procon, Defensoria) são gratuitos.</footer>
+  </section>
+
+  <section class="tela" id="t-acordo">
+    <div class="card">
+      <h2>🤝 Calculadora de acordo</h2>
+      <p class="sub">Coloque a proposta do credor e veja se cabe no seu bolso.</p>
+      <label>Valor total do acordo</label><input id="a-total" inputmode="decimal" placeholder="R$ 0,00" oninput="calcAcordo()">
+      <div class="duas">
+        <div><label>Entrada</label><input id="a-entrada" inputmode="decimal" placeholder="R$ 0,00" oninput="calcAcordo()"></div>
+        <div><label>Parcelas</label><input id="a-parc" inputmode="numeric" placeholder="1" oninput="calcAcordo()"></div>
+      </div>
+      <label>Valor original (opcional)</label><input id="a-orig" inputmode="decimal" placeholder="Para ver o desconto" oninput="calcAcordo()">
+      <div id="a-res"></div>
+      <div class="msg" style="cursor:default"><b>Antes de pagar, peça por escrito:</b>valor total, parcelas, datas e que o nome sai dos cadastros em até 5 dias úteis após o pagamento. Boleto sempre em nome do credor.</div>
+    </div>
+  </section>
+  <section class="tela" id="t-msgs"><div class="card"><h2>✉️ Mensagens prontas</h2><p class="sub">Toque para copiar. Troque o que está entre [colchetes].</p><div id="msgs"></div></div></section>
+  <section class="tela" id="t-golpe">
+    <div class="card">
+      <h2>🚨 Checklist anti-golpe</h2>
+      <p class="sub">Quem está endividado é alvo preferido de golpistas. Desconfie se:</p>
+      <div class="msg" style="cursor:default">💸 Pedem <b style="display:inline">pagamento antecipado</b> para "limpar seu nome" ou liberar empréstimo. <b style="display:inline">É golpe.</b></div>
+      <div class="msg" style="cursor:default">⏱️ Prometem tirar seu nome do Serasa em 24h sem pagar a dívida.</div>
+      <div class="msg" style="cursor:default">🧾 O boleto está em nome de pessoa física ou de empresa diferente do credor.</div>
+      <div class="msg" style="cursor:default">📞 Ligam "do banco" pedindo senha, código ou um Pix "de teste".</div>
+      <div class="aviso bom">Na dúvida: desligue e confira no app oficial do banco ou da Serasa. Ou mande a proposta para a assistente.</div>
+    </div>
+  </section>
+  <section class="tela" id="t-dados">
+    <div class="card">
+      <h2>💾 Meus dados</h2>
+      <p class="sub">Tudo fica salvo só neste celular. Se trocar de aparelho, use o backup.</p>
+      <button class="btn sec" onclick="backup()">Copiar backup</button>
+      <button class="btn sec" style="margin-top:8px" onclick="restaurar()">Restaurar backup</button>
+      <button class="btn sec" style="margin-top:8px;color:#b91c1c;background:#fef2f2" onclick="sair()">Sair do app</button>
+    </div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-t="inicio" class="ativo"><span>🏠</span>Início</button>
+  <button data-t="dividas"><span>📉</span>Dívidas</button>
+  <button class="mais" onclick="abrirLanc()">+</button>
+  <button data-t="jornada"><span>🏆</span>Jornada</button>
+  <button data-t="mais"><span>☰</span>Mais</button>
+</nav>
+
+<div class="fundo" id="fundo" onclick="fechar()"></div>
+
+<!-- folha: lançamento -->
+<div class="folha" id="f-lanc">
+  <div class="pega"></div>
+  <h3>Novo lançamento</h3>
+  <div class="seg" id="tipoLanc"><button data-t="despesa" class="ativo">Despesa</button><button data-t="receita">Receita</button><button data-t="pagamento">Pagar dívida</button></div>
+  <label>Valor</label><input id="f-valor" class="grande" inputmode="decimal" placeholder="R$ 0,00">
+  <div id="f-catBox"><label>Categoria</label><div class="cats" id="f-cats"></div></div>
+  <div id="f-divBox" style="display:none"><label>Qual dívida</label><select id="f-div"></select></div>
+  <div class="duas">
+    <div><label>Descrição</label><input id="f-desc" placeholder="Opcional"></div>
+    <div><label>Data</label><input id="f-data" type="date"></div>
+  </div>
+  <button class="btn" id="f-salvar" onclick="salvarLanc()">Salvar</button>
+</div>
+
+<!-- folha: dívida -->
+<div class="folha" id="f-div2">
+  <div class="pega"></div>
+  <h3 id="fd-tit">Nova dívida</h3>
+  <label>Com quem é</label><input id="d-credor" placeholder="Ex.: Cartão do banco, Loja X, conta de luz">
+  <label>Tipo</label>
+  <select id="d-tipo">
+    <option value="1">🏠 Casa funcionando (aluguel, luz, água, gás)</option>
+    <option value="2">🚗 Garantia, pensão ou veículo de trabalho</option>
+    <option value="3">🔥 Cartão (rotativo) ou cheque especial</option>
+    <option value="4" selected>📦 Outras (loja, carnê, empréstimo, conta antiga)</option>
+  </select>
+  <div class="duas">
+    <div><label>Quanto deve hoje</label><input id="d-valor" inputmode="decimal" placeholder="R$ 0,00"></div>
+    <div><label>Parcelas atrasadas</label><input id="d-atraso" inputmode="numeric" placeholder="0"></div>
+  </div>
+  <button class="btn" onclick="salvarDivida()">Salvar dívida</button>
+  <button class="btn sec" id="fd-apagar" style="display:none;margin-top:8px;color:#b91c1c;background:#fef2f2" onclick="apagarDivida()">Apagar dívida</button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const ZAP="5518996709926", CHAVE="painel-dividas-v2";
+const TIPOS={1:"Casa funcionando",2:"Garantia / pensão",3:"Juros altos",4:"Outras"};
+const CATS={
+  despesa:[["mercado","🛒","Mercado"],["casa","🏠","Casa"],["contas","💡","Contas"],["transporte","🚌","Transporte"],["saude","💊","Saúde"],["filhos","🧸","Filhos"],["lazer","🍔","Lazer"],["outros","📦","Outros"]],
+  receita:[["salario","💼","Salário"],["bico","🛠️","Bico/extra"],["beneficio","🏛️","Benefício"],["outros","💵","Outros"]]
+};
+const COR={mercado:"#6366f1",casa:"#8b5cf6",contas:"#f59e0b",transporte:"#06b6d4",saude:"#ef4444",filhos:"#ec4899",lazer:"#f97316",outros:"#94a3b8",pagamento:"#10b981"};
+const MSGS=[
+ ["1. Pedido de proposta","Olá, meu nome é [seu nome], CPF [seu CPF]. Tenho um débito em aberto com vocês referente a [cartão / empréstimo / conta] e quero regularizar. Podem me enviar o valor atualizado e as opções de pagamento à vista e parcelado, com o desconto máximo disponível?"],
+ ["2. Quando a proposta não cabe","Obrigado(a) pela proposta. Infelizmente, o valor da parcela não cabe no meu orçamento: hoje consigo pagar no máximo R$ [SOBRA] por mês. Vocês conseguem uma condição dentro desse valor? Quero muito resolver."],
+ ["3. Desconto à vista","Consigo juntar R$ [valor] para pagar à vista e quitar o débito. Vocês aceitam esse valor como quitação total? Se sim, peço que me enviem o acordo por escrito."],
+ ["4. Confirmar o acordo por escrito","Antes de realizar o pagamento, peço por favor que me confirmem por escrito: valor total do acordo, número e valor das parcelas, datas de vencimento e o prazo para retirada do meu nome dos cadastros de inadimplentes após o pagamento."],
+ ["5. Nome não saiu depois de pagar","Paguei o acordo referente ao débito [número/contrato] no dia [data] (comprovante em anexo). Pelo Código de Defesa do Consumidor, o nome deve ser retirado dos cadastros em até 5 dias úteis após o pagamento. Peço a regularização imediata."],
+ ["6. Procon (superendividamento)","Olá, estou em situação de superendividamento: minhas dívidas de consumo comprometem minha renda a ponto de eu não conseguir pagar o básico. Gostaria de orientação para solicitar a repactuação das dívidas com base na Lei 14.181/2021."]
+];
+const PASSOS=[
+ ["Raio-X","Descubra exatamente quanto você deve. Consultar é grátis.",[
+   ["rx1","Consultar o Registrato (Banco Central, entra com a conta gov.br)"],["rx2","Consultar o Serasa e o SPC (app ou site, grátis)"],["rx3","Cadastrar todas as dívidas aqui no app, até as pequenas"]]],
+ ["Orçamento","Antes de pagar dívida, garanta o básico. Sua sobra é o máximo que você pode prometer.",[
+   ["or1","Lançar todas as receitas do mês"],["or2","Lançar as despesas do mês"],["or3","Cancelar 1 gasto que vaza (assinatura, tarifa do banco, delivery)"]]],
+ ["Ordem de ataque","Nem toda dívida é igual. O app já coloca na ordem certa.",[
+   ["oa1","Conferir a ordem na aba Dívidas"],["oa2","Escolher o 1º degrau para atacar"]]],
+ ["Negociar","O credor prefere receber com desconto a não receber nada.",[
+   ["ng1","Pedir proposta (mensagem pronta nº 1)"],["ng2","Testar a proposta na Calculadora de acordo"],["ng3","Pedir o acordo por escrito antes de pagar"]]],
+ ["Não voltar pro buraco","Sair da dívida é metade do caminho.",[
+   ["nv1","Reduzir o limite do cartão ou do cheque especial"],["nv2","Guardar R$ 5 ou R$ 10 por semana (reserva)"],["nv3","Usar a regra das 48 horas antes de comprar"]]]
+];
+
+let S=JSON.parse(localStorage.getItem(CHAVE)||"null")||{nome:"",lanc:[],dividas:[],missoes:{}};
+const q=new URLSearchParams(location.search).get("n"); if(q&&!S.nome) S.nome=q.trim().slice(0,30);
+let mes=new Date(); mes.setDate(1);
+let tipoL="despesa", catL="mercado", filtro="todos", editDiv=null;
+
+const $=id=>document.getElementById(id);
+const brl=v=>(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const brl0=v=>(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const num=s=>{s=String(s||"").replace(/[^\d,.-]/g,"");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const n=parseFloat(s);return isNaN(n)?0:n};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hoje=()=>new Date().toISOString().slice(0,10);
+const chaveMes=d=>d.toISOString().slice(0,7);
+const salvar=()=>{localStorage.setItem(CHAVE,JSON.stringify(S));tudo()};
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
+
+function doMes(){const k=chaveMes(mes);return S.lanc.filter(l=>l.d.slice(0,7)===k)}
+function totais(){const L=doMes();const r=L.filter(l=>l.t==="receita").reduce((a,l)=>a+l.v,0);const pg=L.filter(l=>l.t==="pagamento").reduce((a,l)=>a+l.v,0);const d=L.filter(l=>l.t==="despesa").reduce((a,l)=>a+l.v,0);return{r,d,pg,saldo:r-d-pg,sobra:r-d}}
+function pago(id){return S.lanc.filter(l=>l.t==="pagamento"&&l.div===id).reduce((a,l)=>a+l.v,0)}
+function restante(d){return Math.max(d.v-pago(d.id),0)}
+function ordem(){return S.dividas.slice().sort((a,b)=>(restante(a)<=0)-(restante(b)<=0)||a.t-b.t||restante(a)-restante(b))}
+function mudaMes(n){mes.setMonth(mes.getMonth()+n);tudo()}
+
+function ir(t){document.querySelectorAll(".tela").forEach(s=>s.classList.toggle("ativa",s.id==="t-"+t));document.querySelectorAll("#nav button[data-t]").forEach(b=>b.classList.toggle("ativo",b.dataset.t===t||(["acordo","msgs","golpe","dados"].includes(t)&&b.dataset.t==="mais")||(t==="extrato"&&b.dataset.t==="inicio")));scrollTo(0,0)}
+document.querySelectorAll("#nav button[data-t]").forEach(b=>b.onclick=()=>ir(b.dataset.t));
+
+function abrir(id){$("fundo").style.display="block";requestAnimationFrame(()=>$(id).classList.add("aberta"))}
+function fechar(){document.querySelectorAll(".folha").forEach(f=>f.classList.remove("aberta"));$("fundo").style.display="none"}
+
+function abrirLanc(tipo){
+  tipoL=tipo||"despesa"; $("f-valor").value=""; $("f-desc").value=""; $("f-data").value=hoje();
+  if(tipoL==="pagamento"&&!S.dividas.some(d=>restante(d)>0)){toast("Cadastre uma dívida primeiro");tipoL="despesa"}
+  pintaTipo(); abrir("f-lanc"); setTimeout(()=>$("f-valor").focus(),250);
+}
+function pintaTipo(){
+  document.querySelectorAll("#tipoLanc button").forEach(b=>b.classList.toggle("ativo",b.dataset.t===tipoL));
+  $("f-catBox").style.display=tipoL==="pagamento"?"none":"block"; $("f-divBox").style.display=tipoL==="pagamento"?"block":"none";
+  if(tipoL!=="pagamento"){ if(!CATS[tipoL].some(c=>c[0]===catL)) catL=CATS[tipoL][0][0];
+    $("f-cats").innerHTML=CATS[tipoL].map(c=>`<button class="${c[0]===catL?"ativo":""}" onclick="catL='${c[0]}';pintaTipo()"><span>${c[1]}</span>${c[2]}</button>`).join("") }
+  else $("f-div").innerHTML=ordem().filter(d=>restante(d)>0).map(d=>`<option value="${d.id}">${esc(d.c)} · falta ${brl(restante(d))}</option>`).join("");
+  $("f-salvar").className="btn"+(tipoL==="receita"?" verde":"");
+}
+document.querySelectorAll("#tipoLanc button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="pagamento"&&!S.dividas.some(d=>restante(d)>0)){toast("Cadastre uma dívida primeiro");return}tipoL=b.dataset.t;pintaTipo()});
+function salvarLanc(){
+  const v=num($("f-valor").value); if(!v){toast("Coloque o valor");return}
+  const l={id:Date.now(),t:tipoL,v,d:$("f-data").value||hoje(),desc:$("f-desc").value.trim()};
+  if(tipoL==="pagamento"){l.div=+$("f-div").value;l.cat="pagamento";const d=S.dividas.find(x=>x.id===l.div);
+    S.lanc.push(l);salvar();fechar();if(d&&restante(d)<=0){toast("🎉 Dívida quitada! Mais um degrau!");marca("oa2",true)}else toast("Pagamento registrado");return}
+  l.cat=catL; S.lanc.push(l); salvar(); fechar(); toast(tipoL==="receita"?"Receita lançada":"Despesa lançada");
+}
+function apagarLanc(id){if(confirm("Apagar este lançamento?")){S.lanc=S.lanc.filter(l=>l.id!==id);salvar()}}
+
+function abrirDivida(id){
+  editDiv=id||null; const d=S.dividas.find(x=>x.id===id);
+  $("fd-tit").textContent=d?"Editar dívida":"Nova dívida"; $("fd-apagar").style.display=d?"block":"none";
+  $("d-credor").value=d?d.c:""; $("d-tipo").value=d?d.t:4; $("d-valor").value=d?String(d.v).replace(".",","):""; $("d-atraso").value=d&&d.a?d.a:"";
+  abrir("f-div2");
+}
+function salvarDivida(){
+  const c=$("d-credor").value.trim(),v=num($("d-valor").value); if(!c||!v){toast("Preencha com quem é e o valor");return}
+  const dados={c,t:+$("d-tipo").value,v,a:parseInt($("d-atraso").value)||0};
+  if(editDiv) Object.assign(S.dividas.find(x=>x.id===editDiv),dados); else S.dividas.push({id:Date.now(),...dados});
+  salvar(); fechar(); toast("Dívida salva"); if(S.dividas.length) marca("rx3",true);
+}
+function apagarDivida(){if(confirm("Apagar esta dívida e os pagamentos dela?")){S.dividas=S.dividas.filter(d=>d.id!==editDiv);S.lanc=S.lanc.filter(l=>l.div!==editDiv);salvar();fechar()}}
+
+function marca(id,forca){S.missoes[id]=forca?true:!S.missoes[id];salvar()}
+
+function rosca(){
+  const L=doMes().filter(l=>l.t!=="receita"); if(!L.length) return `<div class="vazio"><span class="e">🍩</span>Lance suas despesas para ver o gráfico.</div>`;
+  const g={}; L.forEach(l=>g[l.cat]=(g[l.cat]||0)+l.v); const tot=Object.values(g).reduce((a,b)=>a+b,0);
+  const nomes=Object.fromEntries([...CATS.despesa].map(c=>[c[0],c[1]+" "+c[2]])); nomes.pagamento="✅ Pagamento de dívidas";
+  let a=0,arcs=""; const R=52,C=2*Math.PI*R;
+  const it=Object.entries(g).sort((x,y)=>y[1]-x[1]);
+  it.forEach(([k,v])=>{const f=v/tot;arcs+=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${COR[k]||"#94a3b8"}" stroke-width="20" stroke-dasharray="${f*C} ${C}" stroke-dashoffset="${-a*C}" transform="rotate(-90 70 70)"/>`;a+=f});
+  return `<div class="rosca"><svg width="140" height="140" viewBox="0 0 140 140"><circle r="${R}" cx="70" cy="70" fill="none" stroke="#f1f5f9" stroke-width="20"/>${arcs}<text x="70" y="66" text-anchor="middle" font-size="11" fill="#64748b">Total</text><text x="70" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">${brl0(tot)}</text></svg>
+  <div class="leg">${it.slice(0,6).map(([k,v])=>`<div><i style="background:${COR[k]||"#94a3b8"}"></i><span>${nomes[k]||k}</span><b>${Math.round(v/tot*100)}%</b></div>`).join("")}</div></div>`;
+}
+function linhaLanc(l){
+  const c=l.t==="pagamento"?["","✅","Pagamento de dívida"]:(CATS[l.t]||[]).find(x=>x[0]===l.cat)||["","📦","Outros"];
+  const div=l.t==="pagamento"?S.dividas.find(d=>d.id===l.div):null;
+  const titulo=l.desc||(div?"Pagou "+div.c:c[2]);
+  const dt=new Date(l.d+"T12:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"short"});
+  return `<div class="lanc" onclick="apagarLanc(${l.id})"><div class="ic" style="background:${l.t==="receita"?"#ecfdf5":l.t==="pagamento"?"#d1fae5":"#eef2ff"}">${c[1]}</div><div class="info"><b>${esc(titulo)}</b><small>${c[2]} · ${dt}</small></div><div class="v ${l.t==="receita"?"mais":""}">${l.t==="receita"?"+":"−"} ${brl(l.v)}</div></div>`;
+}
+function cartaoDivida(d,i,alvo){
+  const r=restante(d),p=pago(d.id),pct=d.v?Math.min(100,Math.round(p/d.v*100)):0,q=r<=0;
+  return `<div class="div ${alvo?"alvo":""} ${q?"quitada":""}"><div class="top"><div><b>${q?"✅ ":alvo?"🎯 ":""}${esc(d.c)}</b><br><span class="tag">${i?i+"º · ":""}${TIPOS[d.t]}</span></div><div class="num">${q?"Quitada":brl(r)}<small>${q?"parabéns!":"falta pagar"}</small></div></div>
+  <div class="barra"><i style="width:${pct}%"></i></div><small style="color:var(--cinza)">${pct}% pago${d.a?` · ${d.a} parcela(s) atrasada(s)`:""}</small>
+  ${q?"":`<div class="acoes"><button class="chip pri" onclick="abrirLancDiv(${d.id})">Registrar pagamento</button><button class="chip" onclick="abrirDivida(${d.id})">Editar</button></div>`}</div>`;
+}
+function abrirLancDiv(id){abrirLanc("pagamento");$("f-div").value=id}
+
+function calcAcordo(){
+  const tot=num($("a-total").value),ent=num($("a-entrada").value),n=Math.max(1,parseInt($("a-parc").value)||1),orig=num($("a-orig").value);
+  if(!tot){$("a-res").innerHTML="";return}
+  const parc=(tot-ent)/n,sb=totais().sobra;
+  let h=`<div class="duas" style="margin-top:14px"><div class="mini rec" style="display:block"><small>Parcela</small><b>${brl(parc)}</b></div><div class="mini" style="display:block;background:var(--lilas)"><small>Sua sobra no mês</small><b>${brl(sb)}</b></div></div>`;
+  if(orig>tot) h+=`<div class="aviso bom" style="font-size:15px">💰 Desconto de <b>${Math.round((1-tot/orig)*100)}%</b>: você economiza ${brl(orig-tot)}</div>`;
+  if(!doMes().some(l=>l.t==="receita")) h+=`<div class="aviso ruim">Lance suas receitas e despesas do mês para saber se cabe.</div>`;
+  else if(parc<=sb) h+=`<div class="aviso bom">✅ Cabe no seu orçamento. Peça tudo por escrito antes de pagar.</div>`;
+  else h+=`<div class="aviso ruim">⚠️ Não cabe: passa ${brl(parc-sb)} da sua sobra. Use a mensagem pronta nº 2 e peça parcela de até ${brl(Math.max(sb,0))}.</div>`;
+  $("a-res").innerHTML=h; if(tot) marca("ng2",true);
+}
+function copiar(i){const t=MSGS[i][1].replace("[SOBRA]",Math.max(totais().sobra,0).toLocaleString("pt-BR",{minimumFractionDigits:2}));
+  navigator.clipboard.writeText(t).then(()=>toast("Mensagem copiada!"),()=>prompt("Copie a mensagem:",t)); if(i===0)marca("ng1",true); if(i===3)marca("ng3",true)}
+function backup(){const t=btoa(unescape(encodeURIComponent(JSON.stringify(S))));navigator.clipboard.writeText(t).then(()=>toast("Backup copiado. Guarde no seu WhatsApp."),()=>prompt("Copie seu backup:",t))}
+function restaurar(){const t=prompt("Cole aqui o seu backup:");if(!t)return;try{S=JSON.parse(decodeURIComponent(escape(atob(t.trim()))));salvar();toast("Dados restaurados!")}catch(e){toast("Backup inválido")}}
+
+function tudo(){
+  const h=new Date().getHours();
+  $("ola").textContent=(h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+(S.nome?`, ${S.nome}!`:"!");
+  $("titulo").textContent="Seu controle";
+  $("mesTxt").textContent=mes.toLocaleDateString("pt-BR",{month:"short",year:"numeric"}).replace(". de "," ").replace(" de "," ");
+  const T=totais();
+  $("saldo").textContent=brl(T.saldo); $("saldo").style.color=T.saldo<0?"var(--vermelho)":"var(--tinta)";
+  $("rec").textContent=brl0(T.r); $("des").textContent=brl0(T.d+T.pg);
+  $("sobra").textContent=brl(T.sobra); $("sobraBox").classList.toggle("neg",T.sobra<0);
+  $("sobraTxt").textContent=T.sobra<0?"Está saindo mais do que entra. Veja onde cortar.":"Sobra para pagar dívidas este mês";
+  // dívidas
+  const o=ordem(),ab=o.filter(d=>restante(d)>0),totDev=ab.reduce((a,d)=>a+restante(d),0),totIni=S.dividas.reduce((a,d)=>a+d.v,0),totPago=S.dividas.reduce((a,d)=>a+Math.min(pago(d.id),d.v),0);
+  $("resDiv").innerHTML=!S.dividas.length?`<div class="vazio"><span class="e">🔎</span>Comece pelo Raio-X: cadastre suas dívidas.<br><button class="chip pri" style="margin-top:10px" onclick="abrirDivida()">+ Cadastrar dívida</button></div>`
+   :`<div class="duas"><div class="mini des" style="display:block"><small>Falta pagar</small><b>${brl0(totDev)}</b></div><div class="mini rec" style="display:block"><small>Já pagou</small><b>${brl0(totPago)}</b></div></div>
+     <div class="barra" style="margin-top:12px"><i style="width:${totIni?Math.round(totPago/totIni*100):0}%"></i></div><small style="color:var(--cinza)">${totIni?Math.round(totPago/totIni*100):0}% do caminho · ${S.dividas.length-ab.length} de ${S.dividas.length} quitadas</small>
+     ${ab.length?cartaoDivida(ab[0],0,true):`<div class="aviso bom">🏆 Todas quitadas! Agora comece sua reserva.</div>`}`;
+  $("dividas").innerHTML=o.length?o.map((d,i)=>cartaoDivida(d,restante(d)>0?i+1:0,restante(d)>0&&i===0)).join(""):`<div class="vazio"><span class="e">📉</span>Nenhuma dívida cadastrada.<br><button class="chip pri" style="margin-top:10px" onclick="abrirDivida()">+ Cadastrar dívida</button></div>`;
+  $("rosca").innerHTML=rosca();
+  const L=doMes().slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
+  $("ultimos").innerHTML=L.length?L.slice(0,4).map(linhaLanc).join(""):`<div class="vazio"><span class="e">✍️</span>Toque no <b>+</b> para lançar sua primeira receita ou despesa.</div>`;
+  const F=L.filter(l=>filtro==="todos"||(filtro==="receita"?l.t==="receita":l.t!=="receita"));
+  let html="",dia=""; F.forEach(l=>{if(l.d!==dia){dia=l.d;html+=`<div class="dia">${new Date(l.d+"T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})}</div>`}html+=linhaLanc(l)});
+  $("extrato").innerHTML=html||`<div class="vazio">Nada lançado neste mês.</div>`;
+  // jornada (missões automáticas)
+  if(S.lanc.some(l=>l.t==="receita")) S.missoes.or1=true; if(S.lanc.some(l=>l.t==="despesa")) S.missoes.or2=true; if(S.dividas.length) S.missoes.rx3=true;
+  const todas=PASSOS.flatMap(p=>p[2]),feitas=todas.filter(m=>S.missoes[m[0]]).length,pct=Math.round(feitas/todas.length*100);
+  const nv=pct>=100?["🏆","Livre do buraco!"]:pct>=60?["🥇","Nível 3 · Negociador(a)"]:pct>=30?["🥈","Nível 2 · Organizado(a)"]:["🥉","Nível 1 · Começando"];
+  $("medalha").textContent=nv[0]; $("nivel").textContent=nv[1]; $("xpBarra").style.width=pct+"%"; $("xpTxt").textContent=`${feitas} de ${todas.length} missões concluídas`;
+  $("passos").innerHTML=PASSOS.map((p,i)=>{const ok=p[2].every(m=>S.missoes[m[0]]);return `<div class="passo ${ok?"feito":""}"><div class="n">${ok?"✓":i+1}</div><div style="flex:1"><b>${p[0]}</b><p>${p[1]}</p>${p[2].map(m=>`<div class="missao ${S.missoes[m[0]]?"ok":""}" onclick="marca('${m[0]}')"><div class="cx">${S.missoes[m[0]]?"✓":""}</div><span>${m[1]}</span></div>`).join("")}</div></div>`}).join("");
+  $("zap").href=`https://wa.me/${ZAP}?text=${encodeURIComponent("Oi! Tenho o Kit Saída das Dívidas e quero falar com a assistente."+(S.nome?` Meu nome é ${S.nome}.`:""))}`;
+  localStorage.setItem(CHAVE,JSON.stringify(S));
+}
+document.querySelectorAll("#filtro button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll("#filtro button").forEach(x=>x.classList.toggle("ativo",x===b));tudo()});
+$("msgs").innerHTML=MSGS.map((m,i)=>`<div class="msg" onclick="copiar(${i})"><b>${m[0]}</b>${esc(m[1])}<br><small>Toque para copiar</small></div>`).join("");
+
+// login
+async function hash(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function entrar(){
+  const u=$("l-user").value.trim().toUpperCase(),s=$("l-senha").value.trim();
+  if(!u||!s){$("l-erro").textContent="Preencha usuário e senha.";return}
+  $("l-erro").textContent="Conferindo...";
+  try{const lista=await(await fetch("acessos.json?"+Date.now(),{cache:"no-store"})).json();const h=await hash(u+"|"+s);const a=lista[h];
+    if(!a){$("l-erro").textContent="Usuário ou senha incorretos.";return}
+    localStorage.setItem("painel-acesso",JSON.stringify({u,h,em:Date.now()}));if(!S.nome&&a.n)S.nome=a.n;$("login").style.display="none";salvar();toast("Bem-vindo(a)! 👋")
+  }catch(e){$("l-erro").textContent="Sem internet? Tente de novo em instantes."}
+}
+async function conferirAcesso(){
+  const ac=JSON.parse(localStorage.getItem("painel-acesso")||"null");
+  if(!ac){$("login").style.display="block";return}
+  try{const lista=await(await fetch("acessos.json?"+Date.now(),{cache:"no-store"})).json();if(!lista[ac.h]){localStorage.removeItem("painel-acesso");$("login").style.display="block"}}catch(e){}
+}
+function sair(){if(confirm("Sair do app? Seus dados continuam salvos neste celular.")){localStorage.removeItem("painel-acesso");$("login").style.display="block"}}
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+tudo(); conferirAcesso();
+</script>
+</body>
+</html>
