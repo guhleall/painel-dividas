@@ -8,6 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
+<script src="lucide.min.js"></script>
 <style>
 :root{
   --roxo:#1e1b4b;--roxo2:#3730a3;--lilas:#eef2ff;--verde:#10b981;--verde-esc:#047857;--verde-cl:#d1fae5;
@@ -50,7 +51,7 @@ main{max-width:560px;margin:-70px auto 0;padding:0 16px 120px}
 
 .sobra{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#10b981,#047857);color:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
 .sobra.neg{background:linear-gradient(135deg,#f87171,#b91c1c)}
-.sobra .ic{font-size:28px}
+.sobra .ic{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.18);display:grid;place-items:center}
 .sobra small{opacity:.85;font-size:12px;display:block}
 .sobra b{font-size:22px}
 
@@ -65,7 +66,7 @@ main{max-width:560px;margin:-70px auto 0;padding:0 16px 120px}
 /* listas */
 .lanc{display:flex;align-items:center;gap:12px;padding:11px 0}
 .lanc+.lanc{border-top:1px solid var(--linha)}
-.lanc .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;background:var(--lilas);flex:none}
+.lanc .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
 .lanc .info{flex:1;min-width:0}
 .lanc .info b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lanc .info small{color:var(--cinza);font-size:12px}
@@ -73,7 +74,7 @@ main{max-width:560px;margin:-70px auto 0;padding:0 16px 120px}
 .lanc .v.mais{color:var(--verde-esc)}
 .dia{font-size:12px;font-weight:700;color:var(--cinza-cl);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 2px}
 .vazio{color:var(--cinza);font-size:14px;text-align:center;padding:18px 6px}
-.vazio .e{font-size:34px;display:block;margin-bottom:4px}
+.vazio .e{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--lilas);color:var(--roxo2);margin:0 auto 8px}
 
 /* dívidas */
 .div{padding:14px;border:1.5px solid var(--linha);border-radius:18px;margin-top:10px}
@@ -103,7 +104,7 @@ main{max-width:560px;margin:-70px auto 0;padding:0 16px 120px}
 .missao.ok .cx{background:var(--verde);border-color:var(--verde)}
 .missao.ok span{color:var(--cinza);text-decoration:line-through}
 .xp{display:flex;align-items:center;gap:12px}
-.xp .medalha{font-size:34px}
+.xp .medalha{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
 .xp b{font-size:18px}
 
 /* botões */
@@ -115,7 +116,7 @@ main{max-width:560px;margin:-70px auto 0;padding:0 16px 120px}
 .seg button.ativo{background:#fff;color:var(--tinta);box-shadow:0 2px 8px rgba(15,23,42,.08)}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .cats button{border:1.5px solid var(--linha);border-radius:14px;padding:9px 2px;font-size:11px;color:var(--cinza);display:flex;flex-direction:column;align-items:center;gap:2px}
-.cats button span{font-size:20px}
+.cats button span{display:grid;place-items:center;height:24px}
 .cats button.ativo{border-color:var(--roxo2);background:var(--lilas);color:var(--roxo2);font-weight:700}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .aviso{font-size:13.5px;padding:12px 14px;border-radius:14px;margin-top:12px}
@@ -125,11 +126,11 @@ main{max-width:560px;margin:-70px auto 0;padding:0 16px 120px}
 .msg b{display:block;margin-bottom:4px;font-size:13.5px}
 .msg small{color:var(--roxo2);font-weight:600}
 .zap{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;text-decoration:none;border-radius:var(--r);padding:16px 18px;font-weight:700}
-.zap span{font-size:28px}
+.zap span{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
 .zap small{display:block;font-weight:400;opacity:.9;font-size:12.5px}
 .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .atalho{background:#fff;border-radius:20px;padding:16px;text-align:left;box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)}
-.atalho span{font-size:26px;display:block;margin-bottom:6px}
+.atalho span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--lilas);color:var(--roxo2);margin-bottom:10px}
 .atalho b{display:block;font-size:14px}
 .atalho small{color:var(--cinza);font-size:12px}
 footer{font-size:11.5px;color:var(--cinza);text-align:center;padding:10px 8px}
@@ -137,9 +138,9 @@ footer{font-size:11.5px;color:var(--cinza);text-align:center;padding:10px 8px}
 /* navegação */
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--linha);display:flex;align-items:center;justify-content:space-around;padding:6px 6px calc(8px + env(safe-area-inset-bottom));z-index:5}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--cinza-cl);padding:4px 0}
-nav button span{font-size:21px;filter:grayscale(1);opacity:.7}
+nav button span{display:grid;place-items:center;height:24px}
 nav button.ativo{color:var(--roxo2)}
-nav button.ativo span{filter:none;opacity:1}
+
 nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:30px;margin-top:-26px;box-shadow:0 8px 20px rgba(79,70,229,.4);display:grid;place-items:center}
 .tela{display:none}.tela.ativa{display:block;animation:in .2s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -165,7 +166,7 @@ nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-
 
 <div id="login">
   <div class="box">
-    <div style="font-size:48px">📈</div>
+    <div style="width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.15);display:grid;place-items:center"><i data-lucide="trending-up" style="width:34px;height:34px"></i></div>
     <h1 style="margin:10px 0 4px;font-size:26px">Saída das Dívidas</h1>
     <p style="margin:0 0 26px;color:#c7d2fe">Entre com o usuário e a senha que você recebeu no WhatsApp depois da compra.</p>
     <label>Usuário</label>
@@ -192,11 +193,11 @@ nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-
       <small>Saldo do mês</small>
       <div class="valor" id="saldo">R$ 0,00</div>
       <div class="trio">
-        <div class="mini rec"><div class="ic">↑</div><div><small>Receitas</small><b id="rec">R$ 0</b></div></div>
-        <div class="mini des"><div class="ic">↓</div><div><small>Despesas</small><b id="des">R$ 0</b></div></div>
+        <div class="mini rec"><div class="ic"><i data-lucide="arrow-up-right" style="width:18px;height:18px"></i></div><div><small>Receitas</small><b id="rec">R$ 0</b></div></div>
+        <div class="mini des"><div class="ic"><i data-lucide="arrow-down-right" style="width:18px;height:18px"></i></div><div><small>Despesas</small><b id="des">R$ 0</b></div></div>
       </div>
     </div>
-    <div class="sobra" id="sobraBox"><div class="ic">🎯</div><div><small id="sobraTxt">Sobra para pagar dívidas este mês</small><b id="sobra">R$ 0,00</b></div></div>
+    <div class="sobra" id="sobraBox"><div class="ic"><i data-lucide="target" style="width:24px;height:24px"></i></div><div><small id="sobraTxt">Sobra para pagar dívidas este mês</small><b id="sobra">R$ 0,00</b></div></div>
 
     <div class="card">
       <div class="cab"><h2>Dívidas</h2><a onclick="ir('dividas')">Ver todas</a></div>
@@ -204,7 +205,7 @@ nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-
     </div>
 
     <div class="card">
-      <div class="cab"><h2>Para onde foi o dinheiro</h2></div>
+      <div class="cab"><h2>Para onde foi o dinheiro</h2><a onclick="$('arq').click()">Importar extrato</a></div>
       <div id="rosca"></div>
     </div>
 
@@ -217,7 +218,7 @@ nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-
   <!-- EXTRATO -->
   <section class="tela" id="t-extrato">
     <div class="card">
-      <div class="cab"><h2>Extrato do mês</h2></div>
+      <div class="cab"><h2>Extrato do mês</h2><a onclick="$('arq').click()">Importar extrato</a></div>
       <div class="seg" id="filtro"><button data-f="todos" class="ativo">Tudo</button><button data-f="receita">Receitas</button><button data-f="despesa">Despesas</button></div>
       <div id="extrato"></div>
     </div>
@@ -235,7 +236,7 @@ nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-
   <!-- JORNADA -->
   <section class="tela" id="t-jornada">
     <div class="card">
-      <div class="xp"><div class="medalha" id="medalha">🥉</div><div><small style="color:var(--cinza)">Sua jornada</small><br><b id="nivel">Nível 1</b></div></div>
+      <div class="xp"><div class="medalha" id="medalha"><i data-lucide="award" style="width:28px;height:28px"></i></div><div><small style="color:var(--cinza)">Sua jornada</small><br><b id="nivel">Nível 1</b></div></div>
       <div class="barra"><i id="xpBarra" style="width:0"></i></div>
       <small id="xpTxt" style="color:var(--cinza)"></small>
     </div>
@@ -244,19 +245,20 @@ nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-
 
   <!-- MAIS -->
   <section class="tela" id="t-mais">
-    <a class="zap" id="zap" target="_blank" rel="noopener" style="margin-bottom:14px"><span>💬</span><div>Assistente 24h no WhatsApp<small>Assistente virtual com IA: tire dúvidas, monte sua mensagem de negociação, cheque se é golpe</small></div></a>
+    <a class="zap" id="zap" target="_blank" rel="noopener" style="margin-bottom:14px"><span><i data-lucide="message-circle" style="width:24px;height:24px"></i></span><div>Assistente 24h no WhatsApp<small>Assistente virtual com IA: tire dúvidas, monte sua mensagem de negociação, cheque se é golpe</small></div></a>
     <div class="grade" style="margin-bottom:14px">
-      <button class="atalho" onclick="ir('acordo')"><span>🤝</span><b>Calculadora de acordo</b><small>A parcela cabe?</small></button>
-      <button class="atalho" onclick="ir('msgs')"><span>✉️</span><b>Mensagens prontas</b><small>Copie e envie</small></button>
-      <button class="atalho" onclick="ir('golpe')"><span>🚨</span><b>Anti-golpe</b><small>Sinais de alerta</small></button>
-      <button class="atalho" onclick="ir('dados')"><span>💾</span><b>Meus dados</b><small>Backup e sair</small></button>
+      <button class="atalho" onclick="ir('acordo')"><span><i data-lucide="handshake" style="width:22px;height:22px"></i></span><b>Calculadora de acordo</b><small>A parcela cabe?</small></button>
+      <button class="atalho" onclick="ir('msgs')"><span><i data-lucide="mail" style="width:22px;height:22px"></i></span><b>Mensagens prontas</b><small>Copie e envie</small></button>
+      <button class="atalho" onclick="ir('golpe')"><span><i data-lucide="shield-alert" style="width:22px;height:22px"></i></span><b>Anti-golpe</b><small>Sinais de alerta</small></button>
+      <button class="atalho" onclick="ir('dados')"><span><i data-lucide="hard-drive-download" style="width:22px;height:22px"></i></span><b>Meus dados</b><small>Backup e sair</small></button>
+      <button class="atalho" style="grid-column:1/-1" onclick="$('arq').click()"><span><i data-lucide="file-up" style="width:22px;height:22px"></i></span><b>Importar extrato do banco</b><small>OFX, CSV ou PDF. O app classifica seus gastos sozinho e o arquivo não sai do celular.</small></button>
     </div>
     <footer>Ferramenta educativa de organização financeira. Não é consultoria financeira ou jurídica e não garante resultado. Os canais citados (Registrato, Serasa, consumidor.gov.br, Procon, Defensoria) são gratuitos.</footer>
   </section>
 
   <section class="tela" id="t-acordo">
     <div class="card">
-      <h2>🤝 Calculadora de acordo</h2>
+      <h2>Calculadora de acordo</h2>
       <p class="sub">Coloque a proposta do credor e veja se cabe no seu bolso.</p>
       <label>Valor total do acordo</label><input id="a-total" inputmode="decimal" placeholder="R$ 0,00" oninput="calcAcordo()">
       <div class="duas">
@@ -268,21 +270,21 @@ nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-
       <div class="msg" style="cursor:default"><b>Antes de pagar, peça por escrito:</b>valor total, parcelas, datas e que o nome sai dos cadastros em até 5 dias úteis após o pagamento. Boleto sempre em nome do credor.</div>
     </div>
   </section>
-  <section class="tela" id="t-msgs"><div class="card"><h2>✉️ Mensagens prontas</h2><p class="sub">Toque para copiar. Troque o que está entre [colchetes].</p><div id="msgs"></div></div></section>
+  <section class="tela" id="t-msgs"><div class="card"><h2>Mensagens prontas</h2><p class="sub">Toque para copiar. Troque o que está entre [colchetes].</p><div id="msgs"></div></div></section>
   <section class="tela" id="t-golpe">
     <div class="card">
-      <h2>🚨 Checklist anti-golpe</h2>
+      <h2>Checklist anti-golpe</h2>
       <p class="sub">Quem está endividado é alvo preferido de golpistas. Desconfie se:</p>
-      <div class="msg" style="cursor:default">💸 Pedem <b style="display:inline">pagamento antecipado</b> para "limpar seu nome" ou liberar empréstimo. <b style="display:inline">É golpe.</b></div>
-      <div class="msg" style="cursor:default">⏱️ Prometem tirar seu nome do Serasa em 24h sem pagar a dívida.</div>
-      <div class="msg" style="cursor:default">🧾 O boleto está em nome de pessoa física ou de empresa diferente do credor.</div>
-      <div class="msg" style="cursor:default">📞 Ligam "do banco" pedindo senha, código ou um Pix "de teste".</div>
+      <div class="msg" style="cursor:default">Pedem <b style="display:inline">pagamento antecipado</b> para "limpar seu nome" ou liberar empréstimo. <b style="display:inline">É golpe.</b></div>
+      <div class="msg" style="cursor:default">Prometem tirar seu nome do Serasa em 24h sem pagar a dívida.</div>
+      <div class="msg" style="cursor:default">O boleto está em nome de pessoa física ou de empresa diferente do credor.</div>
+      <div class="msg" style="cursor:default">Ligam "do banco" pedindo senha, código ou um Pix "de teste".</div>
       <div class="aviso bom">Na dúvida: desligue e confira no app oficial do banco ou da Serasa. Ou mande a proposta para a assistente.</div>
     </div>
   </section>
   <section class="tela" id="t-dados">
     <div class="card">
-      <h2>💾 Meus dados</h2>
+      <h2>Meus dados</h2>
       <p class="sub">Tudo fica salvo só neste celular. Se trocar de aparelho, use o backup.</p>
       <button class="btn sec" onclick="backup()">Copiar backup</button>
       <button class="btn sec" style="margin-top:8px" onclick="restaurar()">Restaurar backup</button>
@@ -292,11 +294,11 @@ nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-
 </main>
 
 <nav id="nav">
-  <button data-t="inicio" class="ativo"><span>🏠</span>Início</button>
-  <button data-t="dividas"><span>📉</span>Dívidas</button>
-  <button class="mais" onclick="abrirLanc()">+</button>
-  <button data-t="jornada"><span>🏆</span>Jornada</button>
-  <button data-t="mais"><span>☰</span>Mais</button>
+  <button data-t="inicio" class="ativo"><span><i data-lucide="house" style="width:22px;height:22px"></i></span>Início</button>
+  <button data-t="dividas"><span><i data-lucide="trending-down" style="width:22px;height:22px"></i></span>Dívidas</button>
+  <button class="mais" onclick="abrirLanc()"><i data-lucide="plus" style="width:28px;height:28px"></i></button>
+  <button data-t="jornada"><span><i data-lucide="trophy" style="width:22px;height:22px"></i></span>Jornada</button>
+  <button data-t="mais"><span><i data-lucide="layout-grid" style="width:22px;height:22px"></i></span>Mais</button>
 </nav>
 
 <div class="fundo" id="fundo" onclick="fechar()"></div>
@@ -323,10 +325,10 @@ nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-
   <label>Com quem é</label><input id="d-credor" placeholder="Ex.: Cartão do banco, Loja X, conta de luz">
   <label>Tipo</label>
   <select id="d-tipo">
-    <option value="1">🏠 Casa funcionando (aluguel, luz, água, gás)</option>
-    <option value="2">🚗 Garantia, pensão ou veículo de trabalho</option>
-    <option value="3">🔥 Cartão (rotativo) ou cheque especial</option>
-    <option value="4" selected>📦 Outras (loja, carnê, empréstimo, conta antiga)</option>
+    <option value="1">Casa funcionando (aluguel, luz, água, gás)</option>
+    <option value="2">Garantia, pensão ou veículo de trabalho</option>
+    <option value="3">Cartão (rotativo) ou cheque especial</option>
+    <option value="4" selected>Outras (loja, carnê, empréstimo, conta antiga)</option>
   </select>
   <div class="duas">
     <div><label>Quanto deve hoje</label><input id="d-valor" inputmode="decimal" placeholder="R$ 0,00"></div>
@@ -336,16 +338,27 @@ nav .mais{flex:none;width:58px;height:58px;border-radius:20px;background:linear-
   <button class="btn sec" id="fd-apagar" style="display:none;margin-top:8px;color:#b91c1c;background:#fef2f2" onclick="apagarDivida()">Apagar dívida</button>
 </div>
 
+<input type="file" id="arq" accept=".ofx,.csv,.pdf,.txt,.qfx" style="display:none" onchange="importar(this.files[0]);this.value=''">
+<div class="folha" id="f-imp">
+  <div class="pega"></div>
+  <h3>Importar extrato</h3>
+  <p class="sub" id="imp-res" style="color:var(--cinza);font-size:13px;margin:-6px 0 10px"></p>
+  <div id="imp-lista" style="max-height:52vh;overflow:auto"></div>
+  <button class="btn" id="imp-ok" onclick="confirmaImp()">Importar</button>
+  <p style="font-size:12px;color:var(--cinza);text-align:center;margin:10px 0 0">Toque na categoria para trocar. O arquivo é lido só neste celular.</p>
+</div>
 <div id="toast"></div>
 
 <script>
 const ZAP="5518996709926", CHAVE="painel-dividas-v2";
 const TIPOS={1:"Casa funcionando",2:"Garantia / pensão",3:"Juros altos",4:"Outras"};
 const CATS={
-  despesa:[["mercado","🛒","Mercado"],["casa","🏠","Casa"],["contas","💡","Contas"],["transporte","🚌","Transporte"],["saude","💊","Saúde"],["filhos","🧸","Filhos"],["lazer","🍔","Lazer"],["outros","📦","Outros"]],
-  receita:[["salario","💼","Salário"],["bico","🛠️","Bico/extra"],["beneficio","🏛️","Benefício"],["outros","💵","Outros"]]
+  despesa:[["mercado","shopping-basket","Mercado"],["casa","house","Casa"],["contas","lightbulb","Contas"],["transporte","bus","Transporte"],["saude","pill","Saúde"],["filhos","baby","Filhos"],["lazer","party-popper","Lazer"],["delivery","bike","Delivery"],["assinaturas","tv","Assinaturas"],["compras","shopping-bag","Compras"],["tarifas","landmark","Tarifas/juros"],["outros","package","Outros"]],
+  receita:[["salario","briefcase","Salário"],["bico","hammer","Bico/extra"],["beneficio","hand-coins","Benefício"],["outros","banknote","Outros"]]
 };
-const COR={mercado:"#6366f1",casa:"#8b5cf6",contas:"#f59e0b",transporte:"#06b6d4",saude:"#ef4444",filhos:"#ec4899",lazer:"#f97316",outros:"#94a3b8",pagamento:"#10b981"};
+const COR={mercado:"#6366f1",casa:"#8b5cf6",contas:"#f59e0b",transporte:"#06b6d4",saude:"#ef4444",filhos:"#ec4899",lazer:"#f97316",delivery:"#e11d48",assinaturas:"#7c3aed",compras:"#0ea5e9",tarifas:"#dc2626",outros:"#94a3b8",pagamento:"#10b981",salario:"#10b981",bico:"#14b8a6",beneficio:"#0d9488"};
+const I=(n,s=20)=>`<i data-lucide="${n}" style="width:${s}px;height:${s}px"></i>`;
+const icones=()=>{try{lucide.createIcons()}catch(e){}};
 const MSGS=[
  ["1. Pedido de proposta","Olá, meu nome é [seu nome], CPF [seu CPF]. Tenho um débito em aberto com vocês referente a [cartão / empréstimo / conta] e quero regularizar. Podem me enviar o valor atualizado e as opções de pagamento à vista e parcelado, com o desconto máximo disponível?"],
  ["2. Quando a proposta não cabe","Obrigado(a) pela proposta. Infelizmente, o valor da parcela não cabe no meu orçamento: hoje consigo pagar no máximo R$ [SOBRA] por mês. Vocês conseguem uma condição dentro desse valor? Quero muito resolver."],
@@ -404,16 +417,16 @@ function pintaTipo(){
   document.querySelectorAll("#tipoLanc button").forEach(b=>b.classList.toggle("ativo",b.dataset.t===tipoL));
   $("f-catBox").style.display=tipoL==="pagamento"?"none":"block"; $("f-divBox").style.display=tipoL==="pagamento"?"block":"none";
   if(tipoL!=="pagamento"){ if(!CATS[tipoL].some(c=>c[0]===catL)) catL=CATS[tipoL][0][0];
-    $("f-cats").innerHTML=CATS[tipoL].map(c=>`<button class="${c[0]===catL?"ativo":""}" onclick="catL='${c[0]}';pintaTipo()"><span>${c[1]}</span>${c[2]}</button>`).join("") }
+    $("f-cats").innerHTML=CATS[tipoL].map(c=>`<button class="${c[0]===catL?"ativo":""}" onclick="catL='${c[0]}';pintaTipo()"><span>${I(c[1],22)}</span>${c[2]}</button>`).join("") }
   else $("f-div").innerHTML=ordem().filter(d=>restante(d)>0).map(d=>`<option value="${d.id}">${esc(d.c)} · falta ${brl(restante(d))}</option>`).join("");
-  $("f-salvar").className="btn"+(tipoL==="receita"?" verde":"");
+  $("f-salvar").className="btn"+(tipoL==="receita"?" verde":"");icones();
 }
 document.querySelectorAll("#tipoLanc button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="pagamento"&&!S.dividas.some(d=>restante(d)>0)){toast("Cadastre uma dívida primeiro");return}tipoL=b.dataset.t;pintaTipo()});
 function salvarLanc(){
   const v=num($("f-valor").value); if(!v){toast("Coloque o valor");return}
   const l={id:Date.now(),t:tipoL,v,d:$("f-data").value||hoje(),desc:$("f-desc").value.trim()};
   if(tipoL==="pagamento"){l.div=+$("f-div").value;l.cat="pagamento";const d=S.dividas.find(x=>x.id===l.div);
-    S.lanc.push(l);salvar();fechar();if(d&&restante(d)<=0){toast("🎉 Dívida quitada! Mais um degrau!");marca("oa2",true)}else toast("Pagamento registrado");return}
+    S.lanc.push(l);salvar();fechar();if(d&&restante(d)<=0){toast("Dívida quitada! Mais um degrau!");marca("oa2",true)}else toast("Pagamento registrado");return}
   l.cat=catL; S.lanc.push(l); salvar(); fechar(); toast(tipoL==="receita"?"Receita lançada":"Despesa lançada");
 }
 function apagarLanc(id){if(confirm("Apagar este lançamento?")){S.lanc=S.lanc.filter(l=>l.id!==id);salvar()}}
@@ -435,9 +448,9 @@ function apagarDivida(){if(confirm("Apagar esta dívida e os pagamentos dela?"))
 function marca(id,forca){S.missoes[id]=forca?true:!S.missoes[id];salvar()}
 
 function rosca(){
-  const L=doMes().filter(l=>l.t!=="receita"); if(!L.length) return `<div class="vazio"><span class="e">🍩</span>Lance suas despesas para ver o gráfico.</div>`;
+  const L=doMes().filter(l=>l.t!=="receita"); if(!L.length) return `<div class="vazio"><span class="e">${I("chart-pie",26)}</span>Lance suas despesas para ver o gráfico.</div>`;
   const g={}; L.forEach(l=>g[l.cat]=(g[l.cat]||0)+l.v); const tot=Object.values(g).reduce((a,b)=>a+b,0);
-  const nomes=Object.fromEntries([...CATS.despesa].map(c=>[c[0],c[1]+" "+c[2]])); nomes.pagamento="✅ Pagamento de dívidas";
+  const nomes=Object.fromEntries([...CATS.despesa].map(c=>[c[0],c[2]])); nomes.pagamento="Pagamento de dívidas";
   let a=0,arcs=""; const R=52,C=2*Math.PI*R;
   const it=Object.entries(g).sort((x,y)=>y[1]-x[1]);
   it.forEach(([k,v])=>{const f=v/tot;arcs+=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${COR[k]||"#94a3b8"}" stroke-width="20" stroke-dasharray="${f*C} ${C}" stroke-dashoffset="${-a*C}" transform="rotate(-90 70 70)"/>`;a+=f});
@@ -445,15 +458,15 @@ function rosca(){
   <div class="leg">${it.slice(0,6).map(([k,v])=>`<div><i style="background:${COR[k]||"#94a3b8"}"></i><span>${nomes[k]||k}</span><b>${Math.round(v/tot*100)}%</b></div>`).join("")}</div></div>`;
 }
 function linhaLanc(l){
-  const c=l.t==="pagamento"?["","✅","Pagamento de dívida"]:(CATS[l.t]||[]).find(x=>x[0]===l.cat)||["","📦","Outros"];
+  const c=l.t==="pagamento"?["","circle-check","Pagamento de dívida"]:(CATS[l.t]||[]).find(x=>x[0]===l.cat)||["","package","Outros"];
   const div=l.t==="pagamento"?S.dividas.find(d=>d.id===l.div):null;
   const titulo=l.desc||(div?"Pagou "+div.c:c[2]);
   const dt=new Date(l.d+"T12:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"short"});
-  return `<div class="lanc" onclick="apagarLanc(${l.id})"><div class="ic" style="background:${l.t==="receita"?"#ecfdf5":l.t==="pagamento"?"#d1fae5":"#eef2ff"}">${c[1]}</div><div class="info"><b>${esc(titulo)}</b><small>${c[2]} · ${dt}</small></div><div class="v ${l.t==="receita"?"mais":""}">${l.t==="receita"?"+":"−"} ${brl(l.v)}</div></div>`;
+  return `<div class="lanc" onclick="apagarLanc(${l.id})"><div class="ic" style="background:${l.t==="pagamento"?COR.pagamento:(COR[l.cat]||"#94a3b8")}">${I(c[1],20)}</div><div class="info"><b>${esc(titulo)}</b><small>${c[2]} · ${dt}</small></div><div class="v ${l.t==="receita"?"mais":""}">${l.t==="receita"?"+":"−"} ${brl(l.v)}</div></div>`;
 }
 function cartaoDivida(d,i,alvo){
   const r=restante(d),p=pago(d.id),pct=d.v?Math.min(100,Math.round(p/d.v*100)):0,q=r<=0;
-  return `<div class="div ${alvo?"alvo":""} ${q?"quitada":""}"><div class="top"><div><b>${q?"✅ ":alvo?"🎯 ":""}${esc(d.c)}</b><br><span class="tag">${i?i+"º · ":""}${TIPOS[d.t]}</span></div><div class="num">${q?"Quitada":brl(r)}<small>${q?"parabéns!":"falta pagar"}</small></div></div>
+  return `<div class="div ${alvo?"alvo":""} ${q?"quitada":""}"><div class="top"><div><b>${esc(d.c)}</b><br><span class="tag">${q?"Quitada":alvo?"Próximo degrau":i?i+"º":""}${(q||alvo||i)?" · ":""}${TIPOS[d.t]}</span></div><div class="num">${q?"Quitada":brl(r)}<small>${q?"parabéns!":"falta pagar"}</small></div></div>
   <div class="barra"><i style="width:${pct}%"></i></div><small style="color:var(--cinza)">${pct}% pago${d.a?` · ${d.a} parcela(s) atrasada(s)`:""}</small>
   ${q?"":`<div class="acoes"><button class="chip pri" onclick="abrirLancDiv(${d.id})">Registrar pagamento</button><button class="chip" onclick="abrirDivida(${d.id})">Editar</button></div>`}</div>`;
 }
@@ -464,10 +477,10 @@ function calcAcordo(){
   if(!tot){$("a-res").innerHTML="";return}
   const parc=(tot-ent)/n,sb=totais().sobra;
   let h=`<div class="duas" style="margin-top:14px"><div class="mini rec" style="display:block"><small>Parcela</small><b>${brl(parc)}</b></div><div class="mini" style="display:block;background:var(--lilas)"><small>Sua sobra no mês</small><b>${brl(sb)}</b></div></div>`;
-  if(orig>tot) h+=`<div class="aviso bom" style="font-size:15px">💰 Desconto de <b>${Math.round((1-tot/orig)*100)}%</b>: você economiza ${brl(orig-tot)}</div>`;
+  if(orig>tot) h+=`<div class="aviso bom" style="font-size:15px">Desconto de <b>${Math.round((1-tot/orig)*100)}%</b>: você economiza ${brl(orig-tot)}</div>`;
   if(!doMes().some(l=>l.t==="receita")) h+=`<div class="aviso ruim">Lance suas receitas e despesas do mês para saber se cabe.</div>`;
-  else if(parc<=sb) h+=`<div class="aviso bom">✅ Cabe no seu orçamento. Peça tudo por escrito antes de pagar.</div>`;
-  else h+=`<div class="aviso ruim">⚠️ Não cabe: passa ${brl(parc-sb)} da sua sobra. Use a mensagem pronta nº 2 e peça parcela de até ${brl(Math.max(sb,0))}.</div>`;
+  else if(parc<=sb) h+=`<div class="aviso bom">Cabe no seu orçamento. Peça tudo por escrito antes de pagar.</div>`;
+  else h+=`<div class="aviso ruim">Não cabe: passa ${brl(parc-sb)} da sua sobra. Use a mensagem pronta nº 2 e peça parcela de até ${brl(Math.max(sb,0))}.</div>`;
   $("a-res").innerHTML=h; if(tot) marca("ng2",true);
 }
 function copiar(i){const t=MSGS[i][1].replace("[SOBRA]",Math.max(totais().sobra,0).toLocaleString("pt-BR",{minimumFractionDigits:2}));
@@ -487,28 +500,116 @@ function tudo(){
   $("sobraTxt").textContent=T.sobra<0?"Está saindo mais do que entra. Veja onde cortar.":"Sobra para pagar dívidas este mês";
   // dívidas
   const o=ordem(),ab=o.filter(d=>restante(d)>0),totDev=ab.reduce((a,d)=>a+restante(d),0),totIni=S.dividas.reduce((a,d)=>a+d.v,0),totPago=S.dividas.reduce((a,d)=>a+Math.min(pago(d.id),d.v),0);
-  $("resDiv").innerHTML=!S.dividas.length?`<div class="vazio"><span class="e">🔎</span>Comece pelo Raio-X: cadastre suas dívidas.<br><button class="chip pri" style="margin-top:10px" onclick="abrirDivida()">+ Cadastrar dívida</button></div>`
+  $("resDiv").innerHTML=!S.dividas.length?`<div class="vazio"><span class="e">${I("search",26)}</span>Comece pelo Raio-X: cadastre suas dívidas.<br><button class="chip pri" style="margin-top:10px" onclick="abrirDivida()">+ Cadastrar dívida</button></div>`
    :`<div class="duas"><div class="mini des" style="display:block"><small>Falta pagar</small><b>${brl0(totDev)}</b></div><div class="mini rec" style="display:block"><small>Já pagou</small><b>${brl0(totPago)}</b></div></div>
      <div class="barra" style="margin-top:12px"><i style="width:${totIni?Math.round(totPago/totIni*100):0}%"></i></div><small style="color:var(--cinza)">${totIni?Math.round(totPago/totIni*100):0}% do caminho · ${S.dividas.length-ab.length} de ${S.dividas.length} quitadas</small>
-     ${ab.length?cartaoDivida(ab[0],0,true):`<div class="aviso bom">🏆 Todas quitadas! Agora comece sua reserva.</div>`}`;
-  $("dividas").innerHTML=o.length?o.map((d,i)=>cartaoDivida(d,restante(d)>0?i+1:0,restante(d)>0&&i===0)).join(""):`<div class="vazio"><span class="e">📉</span>Nenhuma dívida cadastrada.<br><button class="chip pri" style="margin-top:10px" onclick="abrirDivida()">+ Cadastrar dívida</button></div>`;
+     ${ab.length?cartaoDivida(ab[0],0,true):`<div class="aviso bom">Todas quitadas! Agora comece sua reserva.</div>`}`;
+  $("dividas").innerHTML=o.length?o.map((d,i)=>cartaoDivida(d,restante(d)>0?i+1:0,restante(d)>0&&i===0)).join(""):`<div class="vazio"><span class="e">${I("trending-down",26)}</span>Nenhuma dívida cadastrada.<br><button class="chip pri" style="margin-top:10px" onclick="abrirDivida()">+ Cadastrar dívida</button></div>`;
   $("rosca").innerHTML=rosca();
   const L=doMes().slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
-  $("ultimos").innerHTML=L.length?L.slice(0,4).map(linhaLanc).join(""):`<div class="vazio"><span class="e">✍️</span>Toque no <b>+</b> para lançar sua primeira receita ou despesa.</div>`;
+  $("ultimos").innerHTML=L.length?L.slice(0,4).map(linhaLanc).join(""):`<div class="vazio"><span class="e">${I("pencil-line",26)}</span>Toque no <b>+</b> para lançar sua primeira receita ou despesa.</div>`;
   const F=L.filter(l=>filtro==="todos"||(filtro==="receita"?l.t==="receita":l.t!=="receita"));
   let html="",dia=""; F.forEach(l=>{if(l.d!==dia){dia=l.d;html+=`<div class="dia">${new Date(l.d+"T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})}</div>`}html+=linhaLanc(l)});
   $("extrato").innerHTML=html||`<div class="vazio">Nada lançado neste mês.</div>`;
   // jornada (missões automáticas)
   if(S.lanc.some(l=>l.t==="receita")) S.missoes.or1=true; if(S.lanc.some(l=>l.t==="despesa")) S.missoes.or2=true; if(S.dividas.length) S.missoes.rx3=true;
   const todas=PASSOS.flatMap(p=>p[2]),feitas=todas.filter(m=>S.missoes[m[0]]).length,pct=Math.round(feitas/todas.length*100);
-  const nv=pct>=100?["🏆","Livre do buraco!"]:pct>=60?["🥇","Nível 3 · Negociador(a)"]:pct>=30?["🥈","Nível 2 · Organizado(a)"]:["🥉","Nível 1 · Começando"];
-  $("medalha").textContent=nv[0]; $("nivel").textContent=nv[1]; $("xpBarra").style.width=pct+"%"; $("xpTxt").textContent=`${feitas} de ${todas.length} missões concluídas`;
-  $("passos").innerHTML=PASSOS.map((p,i)=>{const ok=p[2].every(m=>S.missoes[m[0]]);return `<div class="passo ${ok?"feito":""}"><div class="n">${ok?"✓":i+1}</div><div style="flex:1"><b>${p[0]}</b><p>${p[1]}</p>${p[2].map(m=>`<div class="missao ${S.missoes[m[0]]?"ok":""}" onclick="marca('${m[0]}')"><div class="cx">${S.missoes[m[0]]?"✓":""}</div><span>${m[1]}</span></div>`).join("")}</div></div>`}).join("");
+  const nv=pct>=100?["trophy","Livre do buraco!"]:pct>=60?["medal","Nível 3 · Negociador(a)"]:pct>=30?["award","Nível 2 · Organizado(a)"]:["sprout","Nível 1 · Começando"];
+  $("medalha").innerHTML=I(nv[0],28); $("nivel").textContent=nv[1]; $("xpBarra").style.width=pct+"%"; $("xpTxt").textContent=`${feitas} de ${todas.length} missões concluídas`;
+  $("passos").innerHTML=PASSOS.map((p,i)=>{const ok=p[2].every(m=>S.missoes[m[0]]);return `<div class="passo ${ok?"feito":""}"><div class="n">${ok?I("check",18):i+1}</div><div style="flex:1"><b>${p[0]}</b><p>${p[1]}</p>${p[2].map(m=>`<div class="missao ${S.missoes[m[0]]?"ok":""}" onclick="marca('${m[0]}')"><div class="cx">${S.missoes[m[0]]?I("check",14):""}</div><span>${m[1]}</span></div>`).join("")}</div></div>`}).join("");
   $("zap").href=`https://wa.me/${ZAP}?text=${encodeURIComponent("Oi! Tenho o Kit Saída das Dívidas e quero falar com a assistente."+(S.nome?` Meu nome é ${S.nome}.`:""))}`;
   localStorage.setItem(CHAVE,JSON.stringify(S));
+  icones();
 }
 document.querySelectorAll("#filtro button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll("#filtro button").forEach(x=>x.classList.toggle("ativo",x===b));tudo()});
 $("msgs").innerHTML=MSGS.map((m,i)=>`<div class="msg" onclick="copiar(${i})"><b>${m[0]}</b>${esc(m[1])}<br><small>Toque para copiar</small></div>`).join("");
+
+
+// ===== importação de extrato (OFX / CSV / PDF), tudo no aparelho =====
+const REGRAS=[
+ ["assinaturas",/netflix|spotify|amazon ?prime|prime ?video|disney|globoplay|hbo|\bmax\b|deezer|youtube ?premium|google ?one|icloud|apple\.com|paramount|star\+|crunchyroll|tinder|kwai|tidal|canva|chatgpt|openai|microsoft|xbox|playstation|psn|nintendo/i],
+ ["delivery",/ifood|i food|rappi|ze delivery|zé delivery|aiqfome|99 ?food|keeta|delivery/i],
+ ["transporte",/uber|99 ?app|99 ?pop|99taxi|cabify|posto|combust|ipiranga|shell|petrobras|br mania|estapar|sem parar|conectcar|veloe|metro|metrô|onibus|ônibus|bilhete|recarga ?bu|cptm|sptrans|passagem/i],
+ ["mercado",/mercado|supermerc|atacad|assai|assaí|carrefour|extra |pao de acucar|pão de açúcar|dia %|hortifruti|sacolao|sacolão|padaria|açougue|acougue|quitanda|big |nacional|bretas|savegnago|tenda|makro|oba |mart|minimercado/i],
+ ["saude",/farmac|drogaria|droga ?raia|drogasil|pague ?menos|panvel|ultrafarma|hospital|clinica|clínica|laborat|odonto|unimed|hapvida|amil|consulta/i],
+ ["contas",/energia|enel|cemig|copel|light|celesc|coelba|cpfl|neoenergia|equatorial|sabesp|sanepar|copasa|cedae|agua|água|saneamento|\bgas\b|gás|comgas|vivo|claro|tim |oi |internet|telefon|net |sky|condominio|condomínio|iptu|ipva|detran|boleto/i],
+ ["casa",/aluguel|imobili|leroy|telhanorte|casa ?show|c&c|madeira|material de constru|moveis|móveis|eletro/i],
+ ["filhos",/escola|colegio|colégio|creche|mensalidade|ri happy|pbkids|brinquedo|material escolar|papelaria/i],
+ ["tarifas",/tarifa|juros|iof|anuidade|encargo|multa|cesta de servi|pacote de servi|cheque especial|rotativo|mora/i],
+ ["lazer",/bar |restaurante|lanchonete|burger|mc ?donald|bk |habib|subway|pizza|cinema|ingresso|sympla|steam|bet|aposta|show|cerveja|adega|lanche|cafe|café|sorvete/i],
+ ["compras",/shopee|shein|mercado ?livre|mercadolivre|magalu|magazine|amazon|aliexpress|americanas|casas bahia|renner|riachuelo|c&a|cea |marisa|havan|netshoes|centauro|zara|kabum|temu/i]
+];
+const REC=/sal[aá]rio|pagamento recebido|transfer[eê]ncia recebida|pix recebido|recebido|dep[oó]sito|cr[eé]dito em conta|rendimento|estorno|reembolso|bolsa fam|aux[ií]lio|inss|benef[ií]cio|fgts|13º|decimo|décimo/i;
+const MARCAS={netflix:"Netflix",spotify:"Spotify",prime:"Prime Video",disney:"Disney+",globoplay:"Globoplay",hbo:"HBO Max",deezer:"Deezer",youtube:"YouTube Premium",icloud:"iCloud",ifood:"iFood",uber:"Uber",rappi:"Rappi",shopee:"Shopee",shein:"Shein",mercadolivre:"Mercado Livre","mercado livre":"Mercado Livre",amazon:"Amazon",canva:"Canva"};
+function classifica(desc){for(const [c,re] of REGRAS) if(re.test(desc)) return c; return "outros"}
+function limpaDesc(d){d=d.replace(/\s+/g," ").trim().replace(/^(compra (no )?(d[eé]bito|cr[eé]dito|cart[aã]o)|compra|pagamento de boleto|pagamento|pix (enviado|recebido)|transfer[eê]ncia (enviada|recebida)|pagamento recebido|d[eé]bito autom[aá]tico)\s*[-:–]?\s*/i,"").replace(/\*/g," ").trim()||d;if(d===d.toUpperCase())d=d.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase());const k=Object.keys(MARCAS).find(m=>d.toLowerCase().includes(m));return k?MARCAS[k]:d.slice(0,40)}
+function dataBR(s,ano){s=s.trim();let m;
+ if(m=s.match(/^(\d{4})(\d{2})(\d{2})/)) return `${m[1]}-${m[2]}-${m[3]}`;
+ if(m=s.match(/^(\d{4})-(\d{2})-(\d{2})/)) return `${m[1]}-${m[2]}-${m[3]}`;
+ if(m=s.match(/^(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?/)){let y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):ano||new Date().getFullYear();return `${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`}
+ const MES={jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
+ if(m=s.toLowerCase().match(/^(\d{1,2})\s*(?:de\s*)?(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-z]*\.?(?:\s*(?:de\s*)?(\d{4}))?/)) return `${m[3]||ano||new Date().getFullYear()}-${String(MES[m[2]]).padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+ return null}
+function valorBR(s){s=String(s).replace(/R\$|\s/g,"");const neg=/^-|-$|\(.*\)|D$/i.test(s);s=s.replace(/[^\d,.]/g,"");if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"");const n=parseFloat(s);return isNaN(n)?null:(neg?-n:n)}
+function lerOFX(t){const out=[];t.split(/<STMTTRN>/i).slice(1).forEach(b=>{const g=k=>(b.match(new RegExp("<"+k+">([^<\\r\\n]*)","i"))||[])[1];const v=parseFloat((g("TRNAMT")||"").replace(",","."));const d=dataBR(g("DTPOSTED")||"");const desc=(g("MEMO")||g("NAME")||"").trim();if(d&&!isNaN(v))out.push({d,v,desc})});return out}
+function lerCSV(t){
+ const linhas=t.replace(/\r/g,"").split("\n").filter(l=>l.trim());if(linhas.length<2)return[];
+ const sep=(linhas[0].match(/;/g)||[]).length>(linhas[0].match(/,/g)||[]).length?";":",";
+ const split=l=>{const r=[];let c="",q=false;for(const ch of l){if(ch==='"'){q=!q;continue}if(ch===sep&&!q){r.push(c);c="";continue}c+=ch}r.push(c);return r.map(x=>x.trim())};
+ const cab=split(linhas[0]).map(h=>h.toLowerCase());
+ const iD=cab.findIndex(h=>/data|date/.test(h)),iV=cab.findIndex(h=>/valor|amount|value|quantia/.test(h)),iT=cab.findIndex(h=>/descri|title|hist|lan[cç]amento|estabelec|memo|detalhe/.test(h));
+ if(iD<0||iV<0)return[];
+ const cartao=cab.includes("title")||cab.includes("amount"); // fatura de cartão: positivo = gasto
+ return linhas.slice(1).map(l=>{const c=split(l);const d=dataBR(c[iD]||"");let v=valorBR(c[iV]||"");if(!d||v===null)return null;if(cartao)v=-v;return{d,v,desc:iT>=0?c[iT]:""}}).filter(Boolean);
+}
+async function lerPDF(buf){
+ if(!window.pdfjsLib){await new Promise((ok,er)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";sc.onload=ok;sc.onerror=er;document.head.appendChild(sc)});pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}
+ const pdf=await pdfjsLib.getDocument({data:buf}).promise;const linhas=[];let ano=null;
+ for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();const L={};tc.items.forEach(it=>{const y=Math.round(it.transform[5]/3);(L[y]=L[y]||[]).push([it.transform[4],it.str])});
+  Object.keys(L).sort((a,b)=>b-a).forEach(y=>linhas.push(L[y].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(" ").replace(/\s+/g," ").trim()))}
+ const a=linhas.join(" ").match(/\b(20\d{2})\b/);if(a)ano=a[1];
+ const out=[];let dataAtual=null;
+ linhas.forEach(l=>{
+  const md=l.match(/^(\d{1,2}[\/.-]\d{1,2}(?:[\/.-]\d{2,4})?|\d{1,2}\s*(?:de\s*)?(?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-z]*\.?(?:\s*(?:de\s*)?\d{4})?)/i);
+  if(md){const d=dataBR(md[1],ano);if(d)dataAtual=d}
+  const vs=[...l.matchAll(/(-?\s?R?\$?\s?-?\d{1,3}(?:\.\d{3})*,\d{2}(?:\s?[CD])?)/g)];
+  if(!dataAtual||!vs.length)return;
+  if(/saldo|total|limite|fatura anterior|valor m[ií]nimo/i.test(l))return;
+  let v=valorBR(vs[0][1]);if(v===null||v===0)return;
+  let desc=l.replace(md?md[1]:"","").replace(vs[0][1],"").replace(/R\$/g,"").trim();
+  if(v>0&&!REC.test(desc)&&!/\bC$/.test(vs[0][1]))v=-v;
+  out.push({d:dataAtual,v,desc});
+ });
+ return out;
+}
+let IMP=[];
+async function importar(f){
+ if(!f)return;toast("Lendo o extrato...");
+ try{
+  let itens=[];const nome=f.name.toLowerCase();
+  if(nome.endsWith(".pdf")) itens=await lerPDF(await f.arrayBuffer());
+  else{const t=await f.text();itens=/<STMTTRN>/i.test(t)?lerOFX(t):lerCSV(t)}
+  const ja=new Set(S.lanc.map(l=>l.d+"|"+l.v.toFixed(2)+"|"+(l.desc||"")));
+  IMP=itens.map(x=>{const rec=x.v>0;const desc=limpaDesc(x.desc||"");return{id:Date.now()+Math.random(),t:rec?"receita":"despesa",v:Math.abs(x.v),d:x.d,desc,cat:rec?(/sal[aá]rio/i.test(x.desc)?"salario":"outros"):classifica(x.desc||""),imp:true,on:true}})
+   .filter(x=>x.v>0&&!ja.has(x.d+"|"+x.v.toFixed(2)+"|"+x.desc));
+  if(!IMP.length){toast("Não achei lançamentos novos nesse arquivo");return}
+  pintaImp();abrir("f-imp");
+ }catch(e){toast("Não consegui ler esse arquivo. Tente OFX ou CSV.")}
+}
+function pintaImp(){
+ const on=IMP.filter(x=>x.on),gast=on.filter(x=>x.t==="despesa").reduce((a,x)=>a+x.v,0),rec=on.filter(x=>x.t==="receita").reduce((a,x)=>a+x.v,0);
+ const ass=on.filter(x=>x.cat==="assinaturas");
+ $("imp-res").innerHTML=`${on.length} lançamentos · entradas ${brl(rec)} · saídas ${brl(gast)}`+(ass.length?`<br><b>${ass.length} assinatura(s)</b> somando ${brl(ass.reduce((a,x)=>a+x.v,0))}. Vale revisar!`:"");
+ const nomes=t=>CATS[t];
+ $("imp-lista").innerHTML=IMP.map((x,i)=>{const c=(CATS[x.t].find(k=>k[0]===x.cat)||CATS[x.t][CATS[x.t].length-1]);
+  return `<div class="lanc" style="opacity:${x.on?1:.4}"><div class="ic" style="background:${x.on?(COR[x.cat]||"#94a3b8"):"#cbd5e1"}" onclick="IMP[${i}].on=!IMP[${i}].on;pintaImp()">${I(x.on?c[1]:"x",20)}</div><div class="info"><b>${esc(x.desc||c[2])}</b><small><select onchange="IMP[${i}].cat=this.value;pintaImp()" style="padding:2px 4px;border:0;background:var(--lilas);border-radius:8px;font-size:12px;width:auto">${nomes(x.t).map(k=>`<option value="${k[0]}" ${k[0]===x.cat?"selected":""}>${k[2]}</option>`).join("")}</select> · ${new Date(x.d+"T12:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"short"})}</small></div><div class="v ${x.t==="receita"?"mais":""}">${x.t==="receita"?"+":"−"} ${brl(x.v)}</div></div>`}).join("");
+ $("imp-ok").textContent=`Importar ${on.length} lançamentos`;icones();
+}
+function confirmaImp(){
+ const on=IMP.filter(x=>x.on);on.forEach(x=>{delete x.on;S.lanc.push(x)});
+ if(on.length){const ult=on.map(x=>x.d).sort().pop();mes=new Date(ult.slice(0,7)+"-01T12:00")}
+ S.missoes.or1=S.missoes.or2=true;salvar();fechar();ir("inicio");toast(`${on.length} lançamentos importados`);
+}
 
 // login
 async function hash(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
@@ -518,7 +619,7 @@ async function entrar(){
   $("l-erro").textContent="Conferindo...";
   try{const lista=await(await fetch("acessos.json?"+Date.now(),{cache:"no-store"})).json();const h=await hash(u+"|"+s);const a=lista[h];
     if(!a){$("l-erro").textContent="Usuário ou senha incorretos.";return}
-    localStorage.setItem("painel-acesso",JSON.stringify({u,h,em:Date.now()}));if(!S.nome&&a.n)S.nome=a.n;$("login").style.display="none";salvar();toast("Bem-vindo(a)! 👋")
+    localStorage.setItem("painel-acesso",JSON.stringify({u,h,em:Date.now()}));if(!S.nome&&a.n)S.nome=a.n;$("login").style.display="none";salvar();toast("Bem-vindo(a)!")
   }catch(e){$("l-erro").textContent="Sem internet? Tente de novo em instantes."}
 }
 async function conferirAcesso(){
